@@ -22,6 +22,7 @@ def chatbot():
             print("- Say 'my name is ...' to introduce yourself")
             print("- Ask 'what is the time?' or 'what is the date?'" )
             print("- Say 'tell me a joke'")
+            print("- Say 'calculate 2 + 2' to evaluate a math expression")
             continue
 
         if "my name is " in user_input:
@@ -32,6 +33,19 @@ def chatbot():
         if user_input.startswith("i am ") or user_input.startswith("i'm "):
             user_name = user_input.split(" ", 2)[2].strip().title()
             print(f"Chatbot: Great! I'll call you {user_name}.")
+            continue
+
+        if user_input.startswith("calculate "):
+            expression = user_input[10:]
+            allowed = "0123456789+-*/(). "
+
+            if all(ch in allowed for ch in expression):
+                try:
+                    print(f"Chatbot: The answer is {eval(expression)}")
+                except Exception:
+                    print("Chatbot: Invalid expression.")
+            else:
+                print("Chatbot: Only numbers and + - * / operators are allowed.")
             continue
 
         if "what is my name" in user_input or "who am i" in user_input:
