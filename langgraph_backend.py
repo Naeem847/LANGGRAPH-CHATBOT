@@ -3,28 +3,27 @@ from langgraph.graph import StateGraph,START,END
 from typing import TypedDict,Annotated
 
 from langchain_core.messages import BaseMessage
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.memory import InMemorySaver
 
 from langgraph.graph.message import add_messages
 from dotenv import load_dotenv
+
+from langchain_google_genai import ChatGoogleGenerativeAI
 load_dotenv()
-# llm=ChatOpenAI()
-llm = ChatOpenAI(
-    # model="gpt-5.6-terra",
-     model="gemini-2.5-flash",
-    temperature=0
-)
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
+
+
 class ChatState(TypedDict):
     messages:Annotated[list[BaseMessage],add_messages]
 
 def chat_node(state: ChatState):
-    messages=state['messages']
-    response=llm.invoke(messages)
-    # messages.append(response)
+    # messages=state['messages']
+    response=llm.invoke(state["messages"])
+#     # messages.append(response)
     return {"messages":[response]}
 
-# checkpointer
+# # checkpointer
 checkpointer= InMemorySaver()
 graph=StateGraph(ChatState)
 graph.add_node("chat_node", chat_node)
